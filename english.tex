@@ -1,0 +1,37 @@
+\begin{abstract}
+A coordinatewise comparison with small primes leaves one linear equation in the nine-prime equation $3\varphi(N)=2(N+1)$. We close this case using only integer arithmetic.
+\end{abstract}
+\section{A monotone comparison}
+\begin{theorem}
+Let $N$ be a product of nine distinct primes at least five, with prime support $S$. If
+\[
+ S\cap\{5,7,37,1297\}=\{37,1297\},
+\]
+then $3\varphi(N)\ne 2(N+1)$.
+\end{theorem}
+\begin{proof}
+Suppose equality holds. No $p,q\in S$ satisfy $p\mid q-1$, since reducing the two sides modulo $p$ would yield $0\equiv2\pmod p$. In particular $11$ and $23$ cannot both occur.
+
+Remove 1297 and order the remaining primes as $x_1<\cdots<x_8$. With
+\[
+ D(x)=1944\prod_{i=1}^8(x_i-1)-1297\prod_{i=1}^8 x_i
+\]
+the equation becomes $D(x)=1$. If $u_i\le x_i$ and $u_i>1$, then
+\[
+ \frac{D(x)}{\prod x_i}
+ =1944\prod(1-1/x_i)-1297
+ \ge\frac{D(u)}{\prod u_i}.
+\]
+Thus any lower vector $u$ with $D(u)>1$ excludes $x$.
+
+If 11 is absent, $u=(13,17,19,23,29,31,37,41)$ is a lower vector with $D(u)=7958427380873$. Consequently 11 occurs and 23 does not.
+
+If $x_6\ge37$, the lower vector $(11,13,17,19,29,37,41,43)$ gives $D=446893172633$. Thus $x_6\le31$, and the only six admissible primes up to 31 are $11,13,17,19,29,31$. Since 37 is required, $x_7=37$.
+
+Writing $z=x_8$, substitution gives the linear equation
+\[
+ 38972548621z=2031663513601 .
+\]
+The right side leaves remainder $5090985309$ on division by the coefficient of $z$. This contradicts integrality.
+\end{proof}
+\noindent\textit{Verification.} The formal theorem is \texttt{main\_result} in \texttt{Proof.lean}. An independent check in \texttt{audit.py} removes fixed factors and enumerates possible residual products.
